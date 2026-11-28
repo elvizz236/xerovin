@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -1886,6 +1886,126 @@
       .side-upgrade .su-txt small { font-size: 11px; color: #d8d1b8; font-weight: 500; }
       .side-upgrade .su-arrow { font-size: 20px; color: #f5d77a; line-height: 1; }
       @media (prefers-reduced-motion: reduce) { .side-tool.side-upgrade::after { animation: none; } }
+
+      /* ═══ Lovable-style home, bigger history scroll, credits panel ═══ */
+      #credit-card { display: none !important; }
+
+      /* sidebar: tools collapse + visible history scroll */
+      .sidebar { overflow-y: auto; overflow-x: hidden; }
+      .sidebar-footer { position: sticky; bottom: 0; z-index: 3; }
+      .side-tools { padding: 0 10px 8px; gap: 0; }
+      .side-tool { height: 34px; }
+      .tools-toggle { display: flex; align-items: center; justify-content: space-between; width: calc(100% - 24px); margin: 4px 12px 4px; padding: 6px 10px; border: none; background: transparent; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); cursor: pointer; border-radius: 8px; }
+      .tools-toggle:hover { background: rgba(0, 0, 0, 0.04); }
+      .tools-toggle svg { transition: transform 0.2s; }
+      .tools-toggle.closed svg { transform: rotate(-90deg); }
+      .side-tools.collapsed .side-tool:not(.side-upgrade) { display: none; }
+      .thread-list-scroll { flex: 1 1 auto; min-height: 190px; overflow-y: auto; padding: 0 4px 16px 12px; }
+      @supports not selector(::-webkit-scrollbar) { .thread-list-scroll { scrollbar-width: thin; scrollbar-color: #b3af9f transparent; } }
+      .thread-list-scroll::-webkit-scrollbar { width: 12px; }
+      .thread-list-scroll::-webkit-scrollbar-track { background: transparent; }
+      .thread-list-scroll::-webkit-scrollbar-thumb { background: #c2beb0; border-radius: 999px; border: 3px solid var(--bg-sidebar); min-height: 40px; }
+      .thread-list-scroll::-webkit-scrollbar-thumb:hover { background: #8f8b7b; }
+      .thread-item { padding-top: 8px; padding-bottom: 8px; }
+      .thread-title { font-size: 13px; }
+
+      /* home screen */
+      .welcome-stage { justify-content: flex-start; padding: clamp(44px, 13vh, 150px) 24px 70px; min-height: 100%;
+        background:
+          radial-gradient(52% 46% at 16% 100%, rgba(255, 160, 110, 0.55) 0%, rgba(255, 160, 110, 0) 72%),
+          radial-gradient(50% 50% at 50% 104%, rgba(255, 110, 165, 0.5) 0%, rgba(255, 110, 165, 0) 72%),
+          radial-gradient(54% 48% at 86% 100%, rgba(105, 150, 255, 0.5) 0%, rgba(105, 150, 255, 0) 72%),
+          radial-gradient(80% 40% at 50% 100%, rgba(190, 140, 255, 0.28) 0%, rgba(190, 140, 255, 0) 80%),
+          var(--bg-canvas);
+        background-size: auto; }
+      .welcome-inner { max-width: 980px; }
+      .welcome-mark-box { display: none; }
+      .welcome-heading { font-size: clamp(2.1rem, 5.2vw, 3.6rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; margin-bottom: 14px; }
+      .welcome-subtitle { font-size: 16px; margin-bottom: 30px; max-width: 560px; }
+      .welcome-inner .composer-container { max-width: 760px; }
+      .composer-card { border-radius: 24px; border: 1px solid rgba(0, 0, 0, 0.07); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 22px 64px -14px rgba(70, 40, 130, 0.26); }
+      .composer-card:focus-within { border-color: rgba(0, 0, 0, 0.22); }
+      .composer-textarea { padding: 20px 22px 6px; font-size: 16.5px; min-height: 80px; }
+      .composer-toolbar { padding: 6px 14px 14px; }
+      .attach-btn { width: 34px; height: 34px; padding: 0; justify-content: center; border: 1px solid var(--border-strong); border-radius: 50%; background: #fff; }
+      .attach-btn:hover { background: var(--bg-subtle); }
+      .attach-label, .toolbar-sep { display: none; }
+      .mode-tabs { border-radius: 999px; padding: 3px; }
+      .mode-tab { border-radius: 999px; padding: 5px 12px; }
+      .depth-select { border-radius: 999px; padding: 7px 12px; }
+      .send-btn { width: 38px; height: 38px; border-radius: 50%; }
+      .stop-btn { border-radius: 50%; }
+      .starter-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+      .starter-card { flex-direction: row; align-items: center; padding: 9px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(8px); border-color: rgba(0, 0, 0, 0.07); gap: 0; }
+      .starter-card:hover { background: #fff; box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.2); }
+      .starter-desc { display: none; }
+      .starter-title { font-size: 13px; font-weight: 600; }
+
+      /* recent chats grid (home) */
+      .recent-wrap { width: 100%; margin-top: 44px; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 26px; padding: 20px 20px 22px; box-shadow: 0 24px 60px -30px rgba(70, 40, 130, 0.35); }
+      .recent-wrap.hidden { display: none !important; }
+      .recent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 0 4px; }
+      .recent-head b { font-family: var(--font-display); font-size: 16px; letter-spacing: -0.01em; }
+      .recent-head span { font-size: 12px; color: var(--ink-muted); }
+      .recent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+      .recent-card { text-align: left; border: 1px solid var(--border-hairline); background: #fff; border-radius: 16px; padding: 8px 8px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+      .recent-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.28); border-color: var(--border-strong); }
+      .rc-thumb { height: 92px; border-radius: 11px; display: flex; align-items: flex-end; padding: 8px; }
+      .rc-thumb i { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(4px); border-radius: 6px; padding: 2px 7px; color: #222; }
+      .rc-title { font-size: 13.5px; font-weight: 600; line-height: 1.35; padding: 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink-primary); }
+      .rc-meta { font-size: 11.5px; color: var(--ink-muted); padding: 0 6px; }
+
+      /* credits pill + panel */
+      .topbar-end { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+      .cp-wrap { position: relative; }
+      .cp-btn { height: 34px; padding: 0 13px 0 10px; border-radius: 999px; border: 1px solid var(--border-strong); background: #fff; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; cursor: pointer; color: var(--ink-primary); transition: box-shadow 0.15s; }
+      .cp-btn:hover { box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.3); }
+      .cp-btn b { font-family: var(--font-mono); font-weight: 600; font-size: 13px; }
+      .cp-btn span { color: var(--ink-muted); font-size: 12px; }
+      .cp-btn svg { color: #d99a00; }
+      .cp-btn.low { background: #fdeceb; border-color: #f2c4c0; color: #a12626; }
+      .cp-btn.low svg, .cp-btn.low span { color: #a12626; }
+      .cp-btn.pro { background: linear-gradient(135deg, #1c1a14, #3a3220); border-color: #1c1a14; color: #faf9f6; }
+      .cp-btn.pro span { color: #d8d1b8; }
+      .cp-btn.pro svg { color: #f5d77a; }
+      .cp-pop { position: absolute; right: 0; top: calc(100% + 10px); width: 304px; background: #fff; border: 1px solid var(--border-hairline); border-radius: 18px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.28); padding: 18px; z-index: 80; }
+      .cp-pop.hidden { display: none !important; }
+      .cp-pop h4 { margin: 0; font-size: 13px; font-family: var(--font-display); display: flex; align-items: center; justify-content: space-between; }
+      .cp-big { margin: 12px 0 2px; font-family: var(--font-display); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+      .cp-big small { font-size: 13px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0; margin-left: 6px; }
+      .cp-bar { height: 8px; border-radius: 999px; background: #efede6; margin: 12px 0 14px; overflow: hidden; }
+      .cp-bar i { display: block; height: 100%; border-radius: inherit; background: #0a0a0a; transition: width 0.3s; }
+      .cp-btn.low ~ .cp-pop .cp-bar i { background: #e5484d; }
+      .cp-btn.pro ~ .cp-pop .cp-bar i { background: linear-gradient(90deg, #f5d77a, #e8b84a); }
+      .cp-rows { display: grid; gap: 9px; font-size: 12.5px; color: var(--ink-muted); }
+      .cp-rows div { display: flex; justify-content: space-between; }
+      .cp-rows b { color: var(--ink-primary); font-weight: 600; }
+      .cp-cta { width: 100%; height: 40px; margin-top: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, #f5d77a, #e8b84a); color: #2b2000; font-size: 13px; font-weight: 700; cursor: pointer; }
+      .cp-note { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-faint); line-height: 1.5; text-align: center; }
+      @media (max-width: 640px) { .cp-btn span { display: none; } .cp-pop { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; } .recent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+      /* ═══ New accent (aurora teal) + cursive wordmark ═══ */
+      :root { --accent: #0f9d8a; --accent-soft: rgba(15, 157, 138, 0.14); }
+      .brand-wordmark { font-family: "Playfair Display", Georgia, "Times New Roman", serif !important; font-style: italic !important; font-size: 23px !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: lowercase; display: inline-block; line-height: 1; }
+      .brand-wordmark::first-letter { text-transform: uppercase; }
+      .welcome-stage {
+        background:
+          radial-gradient(50% 46% at 14% 100%, rgba(45, 212, 191, 0.5) 0%, rgba(45, 212, 191, 0) 72%),
+          radial-gradient(48% 50% at 50% 104%, rgba(52, 211, 153, 0.42) 0%, rgba(52, 211, 153, 0) 72%),
+          radial-gradient(54% 48% at 88% 100%, rgba(56, 189, 248, 0.46) 0%, rgba(56, 189, 248, 0) 72%),
+          radial-gradient(70% 36% at 50% 100%, rgba(190, 242, 100, 0.2) 0%, rgba(190, 242, 100, 0) 80%),
+          var(--bg-canvas);
+      }
+      .composer-card { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 22px 64px -14px rgba(8, 110, 100, 0.3); }
+      .composer-card:focus-within { border-color: rgba(15, 157, 138, 0.6); box-shadow: 0 0 0 4px var(--accent-soft), 0 22px 64px -14px rgba(8, 110, 100, 0.34); }
+      .recent-wrap { box-shadow: 0 24px 60px -30px rgba(8, 110, 100, 0.4); }
+      .starter-card:hover { box-shadow: 0 6px 20px -8px rgba(8, 110, 100, 0.35); border-color: rgba(15, 157, 138, 0.35); }
+      .recent-card:hover { border-color: rgba(15, 157, 138, 0.4); box-shadow: 0 14px 30px -14px rgba(8, 110, 100, 0.4); }
+      .send-btn:not(:disabled) { background: linear-gradient(135deg, #0a0a0a, #14332f); }
+      .mode-tab.active { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), inset 0 -2px 0 var(--accent); }
+      .welcome-heading { background: linear-gradient(180deg, #0a0a0a 55%, #14453f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+      .topbar-title.is-brand { font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-style: italic; font-size: 23px; font-weight: 700; letter-spacing: 0; text-transform: lowercase; line-height: 1; }
+      .topbar-title.is-brand::first-letter { text-transform: uppercase; }
       .pref-size-s .assistant-prose { font-size: 13.5px; }
       .pref-size-l .assistant-prose { font-size: 17px; }
       .st-card { background: #fff; border: 1px solid var(--border-hairline); border-radius: 16px; padding: 6px 18px; margin-bottom: 14px; }
@@ -1955,6 +2075,7 @@
           </div>
         </div>
 
+        <button type="button" id="tools-toggle" class="tools-toggle" aria-expanded="true"><span>Tools</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <nav id="side-tools" class="side-tools" aria-label="Tools">
           <button type="button" class="side-tool" data-tool="plugins"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg><span>Plugins</span><span id="plug-count" class="side-badge soon hidden"></span></button>
           <button type="button" class="side-tool" data-tool="scheduled"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg><span>Scheduled</span><span id="sched-count" class="side-badge soon hidden"></span></button>
@@ -2004,7 +2125,7 @@
             <span>Streaming Inference</span>
           </div>
 
-          <div id="topbar-right" class="topbar-right"></div>
+          <div class="topbar-end"><div id="credit-pill-wrap" class="cp-wrap"></div><div id="topbar-right" class="topbar-right"></div></div>
         </header>
 
         <section id="tool-view" class="tool-view hidden"><div id="tool-root" class="tool-root"></div></section>
@@ -2041,6 +2162,11 @@
               <div id="welcome-composer-slot" class="composer-container"></div>
 
               <div id="starter-grid" class="starter-grid"></div>
+
+              <section id="recent-wrap" class="recent-wrap hidden">
+                <div class="recent-head"><b>Your recent chats</b><span id="recent-count"></span></div>
+                <div id="recent-grid" class="recent-grid"></div>
+              </section>
             </div>
           </section>
 
@@ -2110,7 +2236,7 @@
         id="prompt-textarea"
         class="composer-textarea"
         rows="2"
-        placeholder="Type a prompt (you will be prompted to sign in or create an account to send)..."
+        placeholder="Ask XEROVIN to build something..."
       ></textarea>
 
       <div class="composer-toolbar">
@@ -2676,18 +2802,18 @@
           if (state.user) {
             els.composerGateBar.classList.add("hidden");
             els.promptTextarea.placeholder =
-              (state.tool && TOOL_HINTS[state.tool]) || "Ask XEROVIN anything, paste code, or attach an image...";
+              (state.tool && TOOL_HINTS[state.tool]) || "Ask XEROVIN to build, write or explain anything...";
             const firstName = state.user.name.split(" ")[0];
-            els.welcomeHeading.textContent = `Ready when you are, ${firstName}.`;
+            els.welcomeHeading.textContent = `Hey ${firstName}, what do you want to build?`;
             els.welcomeSubtitle.textContent =
-              "Ask complex engineering questions, stream production code, or attach visual artifacts.";
+              "Build apps, slides, 3D scenes and images, or just ask anything. Describe it and watch it appear.";
           } else {
             els.composerGateBar.classList.remove("hidden");
             els.promptTextarea.placeholder =
-              "Type a prompt (you will be prompted to sign in or create an account to send)...";
-            els.welcomeHeading.textContent = "What are we engineering today?";
+              "Ask XEROVIN to build something...";
+            els.welcomeHeading.textContent = "What do you want to build?";
             els.welcomeSubtitle.textContent =
-              "Explore modes and prompts below. Sign in or create a free account to start chatting.";
+              "Create apps, slides, 3D scenes and images by chatting. Sign in free to get started.";
           }
 
           if (state.imagePreview) {
@@ -2828,6 +2954,7 @@
         }
 
         function renderAll() {
+          paintRecent();
           renderSidebar();
           renderHeader();
           renderComposer();
@@ -4458,6 +4585,8 @@ const fmtWhen = (t) => new Date(t).toLocaleString([], { dateStyle: "medium", tim
         const hasCredit = () => crLeft() >= MSG_COST;
         function spendCredit() {
           const st = crState(); st.used += MSG_COST; crSave(st); paintCredits();
+          const lf = crLeft();
+          if (lf === 5 || lf === 2) showToast("Heads up: " + fmtC(lf) + " credits left today.");
           try { if (window.xvTrack && !admToken()) window.xvTrack("msg"); } catch { /* ignore */ }
         }
         function creditWall() {
@@ -4475,8 +4604,36 @@ const fmtWhen = (t) => new Date(t).toLocaleString([], { dateStyle: "medium", tim
           const days = Math.max(1, Math.ceil((st.proUntil - Date.now()) / 86400000));
           card.innerHTML = '<div class="cc-top"><span>' + (pro ? "PRO · " + days + (days === 1 ? " day left" : " days left") : "Daily credits") + '</span><span class="n">' + fmtC(left) + " / " + fmtC(daily) + '</span></div><div class="cc-bar"><i style="width:' + Math.round((left / daily) * 100) + '%"></i></div>' +
             '<button type="button" class="cc-cta">' + (pro ? "Manage Pro" : "Upgrade for 5 credits a day") + "</button>";
+          paintPill(pro, left, daily, st);
           if (lastProState !== pro) { lastProState = pro; renderSidebar(); }
         }
+        let cpOpen = false;
+        const untilMidnight = () => {
+          const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+          const mins = Math.max(1, Math.round((m - n) / 60000));
+          return Math.floor(mins / 60) + "h " + (mins % 60) + "m";
+        };
+        function paintPill(pro, left, daily, st) {
+          const wrap = document.getElementById("credit-pill-wrap"); if (!wrap) return;
+          if (!state.user) { wrap.innerHTML = ""; return; }
+          const low = !pro && left <= 5;
+          const days = Math.max(1, Math.ceil((st.proUntil - Date.now()) / 86400000));
+          const bolt = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>';
+          wrap.innerHTML = '<button type="button" id="cp-btn" class="cp-btn' + (pro ? " pro" : "") + (low ? " low" : "") + '" aria-expanded="' + cpOpen + '">' + bolt + "<b>" + fmtC(left) + "</b><span>credits</span></button>" +
+            '<div id="cp-pop" class="cp-pop' + (cpOpen ? "" : " hidden") + '"><h4>Your credits' + (pro ? '<span class="pro-badge">PRO</span>' : '<span style="font-size:11px;color:var(--ink-muted);font-weight:600">FREE PLAN</span>') + "</h4>" +
+            '<div class="cp-big">' + fmtC(left) + "<small>of " + fmtC(daily) + " left today</small></div>" +
+            '<div class="cp-bar"><i style="width:' + Math.round((left / daily) * 100) + '%"></i></div>' +
+            '<div class="cp-rows"><div><span>Used today</span><b>' + fmtC(st.used) + '</b></div><div><span>Messages left</span><b>about ' + left + '</b></div><div><span>Resets in</span><b>' + untilMidnight() + "</b></div>" +
+            (pro ? "<div><span>Pro ends</span><b>" + days + (days === 1 ? " day" : " days") + "</b></div>" : "") + "</div>" +
+            '<button type="button" class="cp-cta" id="cp-up">' + (pro ? "Extend Pro for $1" : "Get 5 credits a day for $1") + "</button>" +
+            '<p class="cp-note">Each message, slide deck, app or image costs about 0.1 credit.</p></div>';
+        }
+        document.addEventListener("click", (e) => {
+          if (e.target.closest("#cp-up")) { cpOpen = false; location.hash = "#upgrade"; paintCredits(); return; }
+          if (e.target.closest("#cp-btn")) { cpOpen = !cpOpen; paintCredits(); return; }
+          if (cpOpen && !e.target.closest("#cp-pop")) { cpOpen = false; paintCredits(); }
+        });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && cpOpen) { cpOpen = false; paintCredits(); } });
         document.addEventListener("click", (e) => { if (e.target.closest("#credit-card")) location.hash = "#upgrade"; });
         setInterval(paintCredits, 30000);
         window.addEventListener("load", () => setTimeout(paintCredits, 400));
@@ -4546,6 +4703,49 @@ const fmtWhen = (t) => new Date(t).toLocaleString([], { dateStyle: "medium", tim
           $("up-unlock").addEventListener("click", unlock);
           $("up-txn").addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
         }
+
+        // ── HOME RECENT CHATS + TOOLS TOGGLE ───────────────────────────
+        function timeAgo(ts) {
+          const d = Math.max(0, Date.now() - (ts || Date.now()));
+          const m = Math.floor(d / 60000);
+          if (m < 1) return "Just now";
+          if (m < 60) return m + "m ago";
+          const h = Math.floor(m / 60);
+          if (h < 24) return h + "h ago";
+          const dd = Math.floor(h / 24);
+          return dd < 30 ? dd + "d ago" : new Date(ts).toLocaleDateString();
+        }
+        function threadHue(id) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
+        function paintRecent() {
+          const wrap = document.getElementById("recent-wrap"); if (!wrap) return;
+          const list = state.user ? (state.threads || []) : [];
+          if (!list.length) { wrap.classList.add("hidden"); return; }
+          wrap.classList.remove("hidden");
+          document.getElementById("recent-count").textContent = list.length + (list.length === 1 ? " chat" : " chats");
+          const PAL = [["#c9f2e6", "#bfe6ff"], ["#d9f5c6", "#c6efe4"], ["#cfe8ff", "#d3f5ee"], ["#fdf0c4", "#d8f2d2"], ["#c4eef0", "#cfe0ff"], ["#e1f3cf", "#fbeec2"], ["#bfe9e0", "#d6e6ff"], ["#d2f0f7", "#e2f5cf"]];
+          document.getElementById("recent-grid").innerHTML = list.slice(0, 8).map((t, i) => {
+            const n = (t.messages && t.messages.length) || 0;
+            const p = PAL[(threadHue(t.id) + i) % PAL.length];
+            return '<button type="button" class="recent-card" data-rc="' + escapeHtml(t.id) + '"><div class="rc-thumb" style="background:linear-gradient(135deg,' + p[0] + "," + p[1] + ')"><i>' + (n ? n + (n === 1 ? " message" : " messages") : "Chat") + '</i></div><div class="rc-title">' + escapeHtml(t.title) + '</div><div class="rc-meta">' + timeAgo(t.updatedAt) + "</div></button>";
+          }).join("");
+          document.querySelectorAll("[data-rc]").forEach((b) => b.addEventListener("click", () => selectThread(b.getAttribute("data-rc"))));
+        }
+        (function () {
+          const nav = document.getElementById("side-tools"), btn = document.getElementById("tools-toggle");
+          if (!nav || !btn) return;
+          let open = true;
+          try { const v = localStorage.getItem("xerovin_tools_open"); open = v === null ? window.innerHeight >= 860 : v === "1"; } catch { /* ignore */ }
+          const apply = () => { nav.classList.toggle("collapsed", !open); btn.classList.toggle("closed", !open); btn.setAttribute("aria-expanded", String(open)); };
+          apply();
+          btn.addEventListener("click", () => { open = !open; try { localStorage.setItem("xerovin_tools_open", open ? "1" : "0"); } catch { /* ignore */ } apply(); });
+        })();
+
+        (function () {
+          const t = document.getElementById("topbar-title"); if (!t) return;
+          const sync = () => t.classList.toggle("is-brand", t.textContent.trim() === "XEROVIN");
+          new MutationObserver(sync).observe(t, { childList: true, characterData: true, subtree: true });
+          sync();
+        })();
 
         async function executeStream(payload) {
           setErrorBanner(null);
