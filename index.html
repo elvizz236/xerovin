@@ -1,22 +1,36 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta name="google-site-verification" content="nmSKboNQOCtlsmmL-9mYNDb4M613VWqq-KRcXfMgkJ8" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>XEROVIN — Monochrome AI Engineering Platform</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23FAF9F6'/%3E%3Cpath transform='translate(4 4) scale(.8)' fill-rule='evenodd' clip-rule='evenodd' d='M5 6H13.5L20 15.2L26.5 6H35L23.4 20L35 34H26.5L20 24.8L13.5 34H5L16.6 20L5 6ZM20 16.4L22.8 20L20 23.6L17.2 20L20 16.4Z' fill='%230A0A0A'/%3E%3C/svg%3E" />
-    <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
-    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+
+    <title>Xerovin AI – All-in-One AI Workspace for Building, Creating & Research</title>
+    
     <meta
       name="description"
-      content="Monochrome AI engineering and reasoning platform for autonomous code, deep synthesis, and multimodal inspection."
+      content="Discover Xerovin AI, an all-in-one AI workspace for building applications, generating images, creating presentations and 3D scenes, conducting deep research, and solving complex problems."
     />
-    <meta property="og:title" content="XEROVIN — Monochrome AI Engineering Platform" />
+
+    <link rel="canonical" href="https://xerovin.com/" />
+
+    <meta property="og:title" content="Xerovin AI – Your All-in-One AI Workspace" />
     <meta
       property="og:description"
-      content="Monochrome AI engineering and reasoning platform for autonomous code, deep synthesis, and multimodal inspection."
+      content="Build apps, generate images, create presentations, explore 3D scenes and solve complex problems with Xerovin AI."
     />
+    <meta property="og:url" content="https://xerovin.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Xerovin AI" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Xerovin AI – All-in-One AI Workspace" />
+    <meta
+      name="twitter:description"
+      content="One AI workspace for building, creating, researching and solving complex problems."
+    />
+
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
