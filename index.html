@@ -5697,5 +5697,9 @@ const fmtWhen = (t) => new Date(t).toLocaleString([], { dateStyle: "medium", tim
         void restoreSession();
       })();
     </script>
+    <script type="module">
+      import { inject } from '@vercel/analytics';
+      inject();
+    </script>
   </body>
 </html>
